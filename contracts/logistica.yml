@@ -1,0 +1,25 @@
+# Contrato de dados do domínio Logística.
+dominio: logistica
+dono: time-logistica (fictício)
+descricao: Prazos de entrega e cumprimento de SLA.
+produtos:
+  - nome: entregas
+    descricao: Um registro por pedido entregue, com dias até a entrega e se atrasou.
+    chave: [order_id]
+    atualizacao_max_horas: 26
+    colunas:
+      - {nome: order_id, tipo: string, nulo: false, descricao: Pedido}
+      - {nome: uf_cliente, tipo: string, nulo: false, descricao: UF de entrega}
+      - {nome: data_pedido, tipo: date, nulo: false, descricao: Dia da compra}
+      - {nome: dias_entrega, tipo: double, nulo: false, descricao: Dias entre compra e entrega}
+      - {nome: atrasado, tipo: boolean, nulo: false, descricao: Entregue depois do prazo estimado}
+  - nome: sla_por_uf
+    descricao: Prazo médio, p90 e percentual de atraso por UF.
+    chave: [uf_cliente]
+    atualizacao_max_horas: 26
+    colunas:
+      - {nome: uf_cliente, tipo: string, nulo: false, descricao: UF de entrega}
+      - {nome: entregas, tipo: bigint, nulo: false, descricao: Pedidos entregues}
+      - {nome: dias_medios, tipo: double, nulo: false, descricao: Média de dias até a entrega}
+      - {nome: dias_p90, tipo: double, nulo: false, descricao: Percentil 90 de dias até a entrega}
+      - {nome: pct_atraso, tipo: double, nulo: false, descricao: Percentual de entregas atrasadas}

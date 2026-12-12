@@ -1,0 +1,27 @@
+# Contrato de dados do domínio Vendas.
+# O time dono responde pela qualidade e pela evolução destas tabelas.
+dominio: vendas
+dono: time-vendas (fictício)
+descricao: Receita e desempenho comercial do e-commerce.
+produtos:
+  - nome: receita_diaria
+    descricao: Pedidos, receita e frete por dia, UF do cliente e categoria. Exclui cancelados.
+    chave: [data_pedido, uf_cliente, categoria]
+    atualizacao_max_horas: 26
+    colunas:
+      - {nome: data_pedido, tipo: date, nulo: false, descricao: Dia da compra}
+      - {nome: uf_cliente, tipo: string, nulo: false, descricao: UF de entrega}
+      - {nome: categoria, tipo: string, nulo: false, descricao: Categoria do produto}
+      - {nome: pedidos, tipo: bigint, nulo: false, descricao: Pedidos distintos}
+      - {nome: receita, tipo: "decimal(14,2)", nulo: false, descricao: Soma dos preços dos itens (R$)}
+      - {nome: frete, tipo: "decimal(14,2)", nulo: false, descricao: Soma do frete (R$)}
+      - {nome: ticket_medio, tipo: "decimal(14,2)", nulo: false, descricao: Receita dividida por pedidos}
+  - nome: desempenho_vendedores
+    descricao: Pedidos, receita e nota média por vendedor.
+    chave: [seller_id]
+    atualizacao_max_horas: 26
+    colunas:
+      - {nome: seller_id, tipo: string, nulo: false, descricao: Vendedor}
+      - {nome: pedidos, tipo: bigint, nulo: false, descricao: Pedidos distintos}
+      - {nome: receita, tipo: "decimal(14,2)", nulo: false, descricao: Receita em itens (R$)}
+      - {nome: nota_media, tipo: double, nulo: true, descricao: Nota média das avaliações (nula se não houver)}

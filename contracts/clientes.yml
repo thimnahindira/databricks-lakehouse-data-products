@@ -1,0 +1,26 @@
+# Contrato de dados do domínio Clientes.
+dominio: clientes
+dono: time-crm (fictício)
+descricao: Comportamento de compra e satisfação dos clientes.
+produtos:
+  - nome: rfm
+    descricao: Recência, frequência, valor e segmento por pessoa.
+    chave: [customer_unique_id]
+    atualizacao_max_horas: 26
+    colunas:
+      - {nome: customer_unique_id, tipo: string, nulo: false, descricao: Pessoa (agrupa cadastros repetidos)}
+      - {nome: uf_cliente, tipo: string, nulo: false, descricao: UF do cliente}
+      - {nome: recencia_dias, tipo: int, nulo: false, descricao: Dias desde a última compra}
+      - {nome: frequencia, tipo: bigint, nulo: false, descricao: Pedidos distintos}
+      - {nome: valor_total, tipo: "decimal(14,2)", nulo: false, descricao: Total pago (R$)}
+      - {nome: segmento, tipo: string, nulo: false, descricao: "fiel, novo, em_risco ou inativo"}
+  - nome: satisfacao
+    descricao: Nota média e percentual de detratores por UF, separando entregas no prazo e atrasadas.
+    chave: [uf_cliente, atrasado]
+    atualizacao_max_horas: 26
+    colunas:
+      - {nome: uf_cliente, tipo: string, nulo: false, descricao: UF do cliente}
+      - {nome: atrasado, tipo: boolean, nulo: false, descricao: Entrega atrasou}
+      - {nome: avaliacoes, tipo: bigint, nulo: false, descricao: Quantidade de avaliações}
+      - {nome: nota_media, tipo: double, nulo: false, descricao: Nota média de 1 a 5}
+      - {nome: pct_detratores, tipo: double, nulo: false, descricao: Percentual de notas 1 ou 2}

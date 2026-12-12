@@ -1,0 +1,32 @@
+# Databricks Asset Bundle: infraestrutura como código para o job do lakehouse.
+# O workspace vem do seu perfil da CLI (`databricks auth login`) ou de DATABRICKS_HOST.
+# `databricks bundle deploy -t dev` sobe código + job; `databricks bundle run` executa.
+bundle:
+  name: lakehouse_data_products
+
+include:
+  - resources/*.yml
+
+artifacts:
+  lakehouse_wheel:
+    type: whl
+    build: uv build --wheel
+
+variables:
+  catalog:
+    description: Catálogo onde ficam os schemas (no Free Edition, o padrão é "workspace").
+    default: workspace
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: workspace
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: workspace
